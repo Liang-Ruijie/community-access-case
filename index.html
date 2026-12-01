@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="智慧社区门禁产品案例。体验识别失败后的通行选择和管理端通行记录查询。">
+<title>智慧社区门禁 · 产品案例</title>
+<style>
+:root{color-scheme:light;--ink:#18231f;--muted:#53655c;--green:#196344;--line:#dce5dd;--paper:#f4f7f2;--white:#fff;font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper)}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3069b4;outline-offset:3px}
+button:disabled{cursor:default}
+header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.shell{width:min(1120px,calc(100% - 56px));margin:auto}
+.brand{font-size:.92rem;font-weight:750;display:flex;align-items:center;gap:9px}
+.mark{width:14px;height:14px;border-radius:4px;background:var(--green);box-shadow:inset 0 0 0 4px #a9dac0}
+.tag{font-size:.84rem;color:var(--muted)}
+.hero{padding:43px 0 31px;display:grid;grid-template-columns:1.65fr 1fr;align-items:end;gap:32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.25rem,5.3vw,4.25rem);line-height:1.14;letter-spacing:-.045em;font-weight:820}
+.hero-copy{color:var(--muted);font-size:1rem;border-left:2px solid #a7c6b3;padding-left:18px;max-width:390px}
+.grid{display:grid;grid-template-columns:minmax(265px,.87fr) minmax(0,1.38fr);gap:18px;align-items:stretch}
+.panel{border-radius:20px;padding:24px;min-width:0}
+.entry{background:#192e26;color:#f3f8f3;border:1px solid #28483a}
+.admin{background:var(--white);border:1px solid var(--line)}
+.panel-heading{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:19px}
+h2{font-size:1.27rem;line-height:1.3}
+.panel-id{font-size:.83rem;color:#b8d8c5}
+.status{padding:17px 16px;border-radius:12px;background:#284337;min-height:103px;border:1px solid #395a49}
+.status h3{font-size:1.2rem;line-height:1.35}
+.status p{color:#d4e6da;margin-top:6px;font-size:.9rem}
+.status[data-state=error] h3{color:#fcd6a0}
+.status[data-state=success] h3{color:#c5ffda}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.btn{padding:10px 12px;border-radius:9px;border:1px solid transparent;font-weight:700;min-height:44px}
+.primary{background:#d3f1de;color:#143728}
+.secondary{color:#f3f8f3;border-color:#6b8d7d;background:transparent}
+.primary:hover,.secondary:hover{filter:brightness(1.1)}
+.flow{margin-top:12px}
+.flow label{display:block;color:#d4e6da;font-size:.88rem;margin-bottom:6px}
+.flow input{width:100%;padding:8px 10px;color:var(--ink);background:#f5fbf6;border:1px solid #8aab98;border-radius:8px;min-height:42px}
+.reset{color:#d4e6da;background:transparent;border:0;padding:10px 0 0;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+.hint{font-size:.84rem;color:#d4e6da;margin:8px 0 0}
+.controls{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.85rem}
+select{border:1px solid #b9c8bf;border-radius:9px;background:#f8faf7;padding:8px 32px 8px 10px;color:var(--ink);min-height:42px;max-width:100%}
+.light{background:#edf5ee;color:var(--green);border:1px solid #c8ddcd;font-size:.85rem}
+.light:hover{background:#dfeee2}
+.table-wrap{margin-top:17px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem;table-layout:fixed}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--muted);font-size:.82rem;font-weight:650}
+th:first-child{width:22%}th:nth-child(2){width:29%}th:nth-child(3){width:27%}
+td:last-child{font-weight:670}
+td[data-result=success]{color:var(--green)}
+td[data-result=error]{color:#89500b}
+.admin-note{color:var(--muted);font-size:.86rem;margin-top:11px;min-height:1.5em}
+.reason{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 0 31px}
+.reason article{padding:2px 14px 2px 14px;border-left:2px solid #a7c6b3}
+.reason h3{font-size:1rem;margin-bottom:4px}
+.reason p{color:var(--muted);font-size:.91rem}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:17px 0 22px;font-size:.83rem}
+@media(max-width:760px){.hero{padding-top:30px;grid-template-columns:1fr;gap:14px}.grid{grid-template-columns:1fr}.reason{grid-template-columns:1fr;gap:13px}}
+@media(max-width:435px){.shell{width:calc(100% - 28px)}.panel{padding:16px}header{padding:15px 0}.tag{font-size:.76rem}th,td{padding-inline:4px;font-size:.78rem}.controls{gap:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><span class="mark" aria-hidden="true"></span>智慧社区门禁</div>
+ <span class="tag">脱敏产品演示</span>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <h1 id="title">刷脸失败后，<br>怎么继续通行？</h1>
+  <p class="hero-copy">从门禁终端的提示与授权，到后台按设备回查通行事件。案例呈现我在交互设计、异常流程与通行记录查询上的产品工作。</p>
+ </section>
+ <div class="grid">
+  <section class="panel entry" aria-labelledby="entry-heading">
+   <div class="panel-heading"><h2 id="entry-heading">门禁终端</h2><span class="panel-id">南门 · A01</span></div>
+   <div class="status" id="status" data-state="error" role="status">
+    <h3 id="status-title">人脸识别未通过</h3>
+    <p id="status-detail">可呼叫业主确认，或输入业主提供的邀请码。</p>
+   </div>
+   <div class="actions" id="choices">
+    <button class="btn primary" id="call" type="button">呼叫业主</button>
+    <button class="btn secondary" id="invite" type="button">使用邀请码</button>
+   </div>
+   <form class="flow" id="code-form" hidden>
+    <label for="code">邀请码（演示码 246810）</label>
+    <input id="code" name="code" inputmode="numeric" maxlength="6" autocomplete="off">
+    <div class="actions"><button class="btn primary" type="submit">验证邀请码</button></div>
+   </form>
+   <div class="flow" id="owner-actions" hidden>
+    <p class="hint">模拟业主端操作</p>
+    <div class="actions">
+     <button class="btn primary" id="allow" type="button">业主确认放行</button>
+     <button class="btn secondary" id="decline" type="button">模拟无人接听</button>
+    </div>
+   </div>
+   <button class="reset" id="reset" type="button" hidden>回到识别失败</button>
+  </section>
+  <section class="panel admin" aria-labelledby="admin-heading">
+   <div class="panel-heading"><h2 id="admin-heading">通行记录</h2></div>
+   <div class="controls">
+    <label for="device">按设备查看
+     <select id="device">
+      <option value="all">全部设备</option>
+      <option value="south">南门 · A01</option>
+      <option value="east">东门 · A02</option>
+     </select>
+    </label>
+    <button class="btn light" id="pause" type="button" aria-pressed="false">暂停更新</button>
+   </div>
+   <div class="table-wrap">
+    <table aria-label="模拟通行记录">
+     <thead><tr><th scope="col">时间</th><th scope="col">设备</th><th scope="col">方式</th><th scope="col">结果</th></tr></thead>
+     <tbody id="records"></tbody>
+    </table>
+   </div>
+   <p class="admin-note" id="admin-note" role="status">在门禁端操作，查看对应设备的新记录。</p>
+  </section>
+ </div>
+ <section class="reason" aria-label="产品设计说明">
+  <article><h3>识别失败，保留经授权的通行路径</h3><p>识别结果只决定当前方式能否通过。呼叫等待期间门禁保持关闭，邀请码通过验证后才放行。</p></article>
+  <article><h3>记录持续到达，也能查清一条</h3><p>按设备缩小查找范围，暂停列表更新后核对当前记录，恢复时再显示待更新记录。</p></article>
+ </section>
+</main>
+<footer>基于过往智慧社区项目重建 · 界面、设备与通行记录均为演示内容</footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const deviceNames = { south: "南门 · A01", east: "东门 · A02" };
+  const records = [
+    { time: "09:42:18", device: "south", method: "人脸识别", label: "未通过", result: "error" },
+    { time: "09:41:36", device: "east", method: "门禁卡", label: "已放行", result: "success" },
+    { time: "09:39:04", device: "south", method: "门禁卡", label: "已放行", result: "success" }
+  ];
+  let time = 9 * 3600 + 42 * 60 + 18;
+  let paused = false;
+  let visibleRecords = records.slice();
+
+  function renderRecords() {
+    const selected = get("device").value;
+    const rows = visibleRecords.filter(record => selected === "all" || record.device === selected).slice(0, 5);
+    get("records").replaceChildren(...rows.map(record => {
+      const row = document.createElement("tr");
+      for (const value of [record.time, deviceNames[record.device], record.method, record.label]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      row.lastElementChild.dataset.result = record.result;
+      return row;
+    }));
+  }
+
+  function updateNote() {
+    const pending = records.length - visibleRecords.length;
+    get("admin-note").textContent = paused
+      ? (pending ? "已暂停更新，待显示 " + pending + " 条新记录。" : "已暂停更新，可以核对当前记录。")
+      : "在门禁端操作，查看对应设备的新记录。";
+  }
+
+  function addRecord(method, label, result) {
+    time += 7;
+    const formatted = [Math.floor(time / 3600), Math.floor(time / 60) % 60, time % 60]
+      .map(value => String(value).padStart(2, "0")).join(":");
+    records.unshift({ time: formatted, device: "south", method, label, result });
+    if (!paused) {
+      visibleRecords = records.slice();
+      renderRecords();
+      const filter = get("device").value;
+      get("admin-note").textContent = filter === "east"
+        ? "南门有新记录。切换到南门或全部设备查看。"
+        : "南门新增一条记录 · " + method + " · " + label;
+    } else {
+      updateNote();
+    }
+  }
+
+  function setStatus(state, title, detail) {
+    get("status").dataset.state = state;
+    get("status-title").textContent = title;
+    get("status-detail").textContent = detail;
+    get("choices").hidden = state !== "error";
+    get("code-form").hidden = state !== "code";
+    get("owner-actions").hidden = state !== "calling";
+    get("reset").hidden = state === "error";
+  }
+
+  get("call").addEventListener("click", () => {
+    setStatus("calling", "等待业主确认", "门禁保持关闭。业主确认后，系统才会放行。");
+    get("allow").focus();
+  });
+
+  get("invite").addEventListener("click", () => {
+    setStatus("code", "验证邀请码", "输入业主提供的邀请码。验证成功后放行。");
+    get("code").value = "";
+    get("code").focus();
+  });
+
+  get("allow").addEventListener("click", () => {
+    addRecord("业主授权", "已放行", "success");
+    setStatus("success", "已放行", "业主已确认，通行结果已记录。");
+    get("reset").focus();
+  });
+
+  get("decline").addEventListener("click", () => {
+    addRecord("呼叫业主", "未接听", "error");
+    setStatus("error", "业主未接听", "门禁保持关闭。可以再次呼叫，或改用邀请码。");
+    get("call").focus();
+  });
+
+  get("code-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (get("code").value.trim() !== "246810") {
+      addRecord("邀请码", "未通过", "error");
+      setStatus("code", "邀请码验证失败", "门禁保持关闭，请核对邀请码后重试。");
+      get("code").select();
+      return;
+    }
+    addRecord("邀请码", "已放行", "success");
+    setStatus("success", "已放行", "邀请码已验证，通行结果已记录。");
+    get("reset").focus();
+  });
+
+  get("reset").addEventListener("click", () => {
+    setStatus("error", "人脸识别未通过", "可呼叫业主确认，或输入业主提供的邀请码。");
+    get("call").focus();
+  });
+
+  get("device").addEventListener("change", renderRecords);
+  get("pause").addEventListener("click", event => {
+    paused = !paused;
+    event.currentTarget.setAttribute("aria-pressed", String(paused));
+    event.currentTarget.textContent = paused ? "恢复更新" : "暂停更新";
+    if (!paused) {
+      visibleRecords = records.slice();
+      renderRecords();
+    }
+    updateNote();
+  });
+
+  renderRecords();
+})();
+</script>
+</body>
+</html>
